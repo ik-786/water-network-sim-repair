@@ -1,0 +1,364 @@
+{
+ "units": "SI",
+ "viscosity": 5.53e-07,
+ "reservoirs": [
+  {
+   "id": "CITY",
+   "head": 45.0
+  }
+ ],
+ "junctions": [
+  {
+   "id": "main",
+   "elevation": 0.0,
+   "demand": 0.0
+  },
+  {
+   "id": "r1",
+   "elevation": 3.0,
+   "demand": 0.0
+  },
+  {
+   "id": "f1a0",
+   "elevation": 4.0,
+   "demand": 0.06
+  },
+  {
+   "id": "f1a1",
+   "elevation": 4.0,
+   "demand": 0.02
+  },
+  {
+   "id": "f1a2",
+   "elevation": 4.0,
+   "demand": 0.12
+  },
+  {
+   "id": "r2",
+   "elevation": 6.0,
+   "demand": 0.0
+  },
+  {
+   "id": "f2a0",
+   "elevation": 7.0,
+   "demand": 0.004
+  },
+  {
+   "id": "f2a1",
+   "elevation": 7.0,
+   "demand": 0.004
+  },
+  {
+   "id": "f2a2",
+   "elevation": 7.0,
+   "demand": 0.25
+  },
+  {
+   "id": "r3",
+   "elevation": 9.0,
+   "demand": 0.0
+  },
+  {
+   "id": "f3a0",
+   "elevation": 10.0,
+   "demand": 0.004
+  },
+  {
+   "id": "f3a1",
+   "elevation": 10.0,
+   "demand": 0.06
+  },
+  {
+   "id": "f3a2",
+   "elevation": 10.0,
+   "demand": 0.25
+  },
+  {
+   "id": "r4",
+   "elevation": 12.0,
+   "demand": 0.0
+  },
+  {
+   "id": "f4a0",
+   "elevation": 13.0,
+   "demand": 0.004
+  },
+  {
+   "id": "f4a1",
+   "elevation": 13.0,
+   "demand": 0.25
+  },
+  {
+   "id": "f4a2",
+   "elevation": 13.0,
+   "demand": 0.02
+  },
+  {
+   "id": "r5",
+   "elevation": 15.0,
+   "demand": 0.0
+  },
+  {
+   "id": "f5a0",
+   "elevation": 16.0,
+   "demand": 0.004
+  },
+  {
+   "id": "f5a1",
+   "elevation": 16.0,
+   "demand": 0.004
+  },
+  {
+   "id": "f5a2",
+   "elevation": 16.0,
+   "demand": 0.12
+  },
+  {
+   "id": "r6",
+   "elevation": 18.0,
+   "demand": 0.0
+  },
+  {
+   "id": "f6a0",
+   "elevation": 19.0,
+   "demand": 0.12
+  },
+  {
+   "id": "f6a1",
+   "elevation": 19.0,
+   "demand": 0.004
+  },
+  {
+   "id": "f6a2",
+   "elevation": 19.0,
+   "demand": 0.02
+  }
+ ],
+ "pipes": [
+  {
+   "id": "feed",
+   "start": "CITY",
+   "end": "main",
+   "length": 40,
+   "diameter": 65,
+   "roughness": 0.02,
+   "minor_loss": 4.0
+  },
+  {
+   "id": "riser1",
+   "start": "main",
+   "end": "r1",
+   "length": 3.0,
+   "diameter": 37,
+   "roughness": 0.0015,
+   "minor_loss": 0.5
+  },
+  {
+   "id": "svc10",
+   "start": "r1",
+   "end": "f1a0",
+   "length": 6.0,
+   "diameter": 12,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc11",
+   "start": "r1",
+   "end": "f1a1",
+   "length": 8.0,
+   "diameter": 15,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc12",
+   "start": "r1",
+   "end": "f1a2",
+   "length": 10.0,
+   "diameter": 20,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "riser2",
+   "start": "r1",
+   "end": "r2",
+   "length": 3.0,
+   "diameter": 34,
+   "roughness": 0.0015,
+   "minor_loss": 0.5
+  },
+  {
+   "id": "svc20",
+   "start": "r2",
+   "end": "f2a0",
+   "length": 6.0,
+   "diameter": 12,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc21",
+   "start": "r2",
+   "end": "f2a1",
+   "length": 8.0,
+   "diameter": 15,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc22",
+   "start": "r2",
+   "end": "f2a2",
+   "length": 10.0,
+   "diameter": 20,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "riser3",
+   "start": "r2",
+   "end": "r3",
+   "length": 3.0,
+   "diameter": 31,
+   "roughness": 0.0015,
+   "minor_loss": 0.5
+  },
+  {
+   "id": "svc30",
+   "start": "r3",
+   "end": "f3a0",
+   "length": 6.0,
+   "diameter": 12,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc31",
+   "start": "r3",
+   "end": "f3a1",
+   "length": 8.0,
+   "diameter": 15,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc32",
+   "start": "r3",
+   "end": "f3a2",
+   "length": 10.0,
+   "diameter": 20,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "riser4",
+   "start": "r3",
+   "end": "r4",
+   "length": 3.0,
+   "diameter": 28,
+   "roughness": 0.0015,
+   "minor_loss": 0.5
+  },
+  {
+   "id": "svc40",
+   "start": "r4",
+   "end": "f4a0",
+   "length": 6.0,
+   "diameter": 12,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc41",
+   "start": "r4",
+   "end": "f4a1",
+   "length": 8.0,
+   "diameter": 15,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc42",
+   "start": "r4",
+   "end": "f4a2",
+   "length": 10.0,
+   "diameter": 20,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "riser5",
+   "start": "r4",
+   "end": "r5",
+   "length": 3.0,
+   "diameter": 25,
+   "roughness": 0.0015,
+   "minor_loss": 0.5
+  },
+  {
+   "id": "svc50",
+   "start": "r5",
+   "end": "f5a0",
+   "length": 6.0,
+   "diameter": 12,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc51",
+   "start": "r5",
+   "end": "f5a1",
+   "length": 8.0,
+   "diameter": 15,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc52",
+   "start": "r5",
+   "end": "f5a2",
+   "length": 10.0,
+   "diameter": 20,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "riser6",
+   "start": "r5",
+   "end": "r6",
+   "length": 3.0,
+   "diameter": 22,
+   "roughness": 0.0015,
+   "minor_loss": 0.5
+  },
+  {
+   "id": "svc60",
+   "start": "r6",
+   "end": "f6a0",
+   "length": 6.0,
+   "diameter": 12,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc61",
+   "start": "r6",
+   "end": "f6a1",
+   "length": 8.0,
+   "diameter": 15,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "svc62",
+   "start": "r6",
+   "end": "f6a2",
+   "length": 10.0,
+   "diameter": 20,
+   "roughness": 0.0015,
+   "minor_loss": 2.0
+  }
+ ]
+}

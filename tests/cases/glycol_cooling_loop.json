@@ -1,0 +1,130 @@
+{
+ "units": "SI",
+ "viscosity": 3.8e-06,
+ "duration": 0,
+ "reservoirs": [
+  {
+   "id": "HDR",
+   "head": 12.0
+  }
+ ],
+ "junctions": [
+  {
+   "id": "s",
+   "elevation": 0.0,
+   "demand": 0.0
+  },
+  {
+   "id": "d",
+   "elevation": 0.0,
+   "demand": 0.0
+  },
+  {
+   "id": "x1",
+   "elevation": 1.0,
+   "demand": 0.9
+  },
+  {
+   "id": "x2",
+   "elevation": 2.5,
+   "demand": 0.6
+  },
+  {
+   "id": "x3",
+   "elevation": 4.0,
+   "demand": 0.4
+  },
+  {
+   "id": "x4",
+   "elevation": 1.5,
+   "demand": 0.25
+  },
+  {
+   "id": "ret",
+   "elevation": 0.5,
+   "demand": 0.05
+  }
+ ],
+ "pipes": [
+  {
+   "id": "suction",
+   "start": "HDR",
+   "end": "s",
+   "length": 8,
+   "diameter": 80,
+   "roughness": 0.045
+  },
+  {
+   "id": "h1",
+   "start": "d",
+   "end": "x1",
+   "length": 30,
+   "diameter": 65,
+   "roughness": 0.045,
+   "minor_loss": 1.2
+  },
+  {
+   "id": "h2",
+   "start": "x1",
+   "end": "x2",
+   "length": 25,
+   "diameter": 50,
+   "roughness": 0.045,
+   "minor_loss": 0.8
+  },
+  {
+   "id": "h3",
+   "start": "x2",
+   "end": "x3",
+   "length": 20,
+   "diameter": 40,
+   "roughness": 0.045,
+   "minor_loss": 3.0
+  },
+  {
+   "id": "b1",
+   "start": "x1",
+   "end": "x4",
+   "length": 18,
+   "diameter": 32,
+   "roughness": 0.045,
+   "minor_loss": 6.0
+  },
+  {
+   "id": "b2",
+   "start": "x4",
+   "end": "x3",
+   "length": 22,
+   "diameter": 25,
+   "roughness": 0.045
+  },
+  {
+   "id": "r1",
+   "start": "x3",
+   "end": "ret",
+   "length": 45,
+   "diameter": 50,
+   "roughness": 0.045,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "r2",
+   "start": "x4",
+   "end": "ret",
+   "length": 30,
+   "diameter": 20,
+   "roughness": 0.045,
+   "minor_loss": 1.0
+  }
+ ],
+ "pumps": [
+  {
+   "id": "circ",
+   "start": "s",
+   "end": "d",
+   "shutoff_head": 28.0,
+   "coeff": 3.2,
+   "exponent": 2.0
+  }
+ ]
+}

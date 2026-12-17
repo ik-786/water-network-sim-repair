@@ -1,0 +1,162 @@
+{
+ "units": "SI",
+ "duration": 21600,
+ "hydraulic_step": 3600,
+ "pattern_step": 3600,
+ "patterns": {
+  "use": [
+   1.0,
+   0.7,
+   0.5,
+   0.45,
+   0.6,
+   1.1
+  ]
+ },
+ "reservoirs": [
+  {
+   "id": "WELL",
+   "head": 20.0
+  }
+ ],
+ "tanks": [
+  {
+   "id": "HIGH",
+   "elevation": 58.0,
+   "init_level": 3.0,
+   "min_level": 0.5,
+   "max_level": 7.5,
+   "diameter": 18.0
+  }
+ ],
+ "junctions": [
+  {
+   "id": "suc",
+   "elevation": 18.0,
+   "demand": 0.0
+  },
+  {
+   "id": "dA",
+   "elevation": 18.0,
+   "demand": 0.0
+  },
+  {
+   "id": "dB",
+   "elevation": 18.0,
+   "demand": 0.0
+  },
+  {
+   "id": "hdr",
+   "elevation": 18.0,
+   "demand": 0.0
+  },
+  {
+   "id": "town",
+   "elevation": 35.0,
+   "demand": 22.0,
+   "pattern": "use"
+  },
+  {
+   "id": "hill",
+   "elevation": 48.0,
+   "demand": 6.0,
+   "pattern": "use"
+  }
+ ],
+ "pipes": [
+  {
+   "id": "well",
+   "start": "WELL",
+   "end": "suc",
+   "length": 60,
+   "diameter": 300,
+   "roughness": 0.1,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "ca",
+   "start": "dA",
+   "end": "hdr",
+   "length": 10,
+   "diameter": 200,
+   "roughness": 0.1,
+   "minor_loss": 1.0
+  },
+  {
+   "id": "cb",
+   "start": "dB",
+   "end": "hdr",
+   "length": 10,
+   "diameter": 150,
+   "roughness": 0.1,
+   "minor_loss": 1.0
+  },
+  {
+   "id": "rise",
+   "start": "hdr",
+   "end": "HIGH",
+   "length": 1800,
+   "diameter": 250,
+   "roughness": 0.1,
+   "minor_loss": 3.0
+  },
+  {
+   "id": "main",
+   "start": "HIGH",
+   "end": "town",
+   "length": 900,
+   "diameter": 250,
+   "roughness": 0.1,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "spur",
+   "start": "town",
+   "end": "hill",
+   "length": 700,
+   "diameter": 100,
+   "roughness": 0.1,
+   "minor_loss": 1.0
+  }
+ ],
+ "pumps": [
+  {
+   "id": "big",
+   "start": "suc",
+   "end": "dA",
+   "shutoff_head": 78.0,
+   "coeff": 0.004,
+   "exponent": 2.0
+  },
+  {
+   "id": "small",
+   "start": "suc",
+   "end": "dB",
+   "shutoff_head": 66.0,
+   "coeff": 0.03,
+   "exponent": 1.8
+  }
+ ],
+ "controls": [
+  {
+   "link": "big",
+   "speed": 0.7,
+   "at_time": 3600
+  },
+  {
+   "link": "small",
+   "speed": 0.82,
+   "at_time": 3600
+  },
+  {
+   "link": "big",
+   "speed": 0.95,
+   "at_time": 14400
+  },
+  {
+   "link": "small",
+   "speed": 1.0,
+   "at_time": 14400
+  }
+ ]
+}

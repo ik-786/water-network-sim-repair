@@ -1,0 +1,202 @@
+{
+ "units": "SI",
+ "duration": 86400,
+ "hydraulic_step": 3600,
+ "pattern_step": 1800,
+ "patterns": {
+  "q": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.55,
+   0.6,
+   0.6,
+   0.65,
+   0.7,
+   0.8,
+   0.9,
+   1.1,
+   1.3,
+   1.4,
+   1.45,
+   1.4,
+   1.3,
+   1.2,
+   1.1,
+   1.0,
+   1.0,
+   1.05,
+   1.1,
+   1.15,
+   1.2,
+   1.15,
+   1.1,
+   1.0,
+   0.95,
+   0.9,
+   0.9,
+   0.95,
+   1.0,
+   1.1,
+   1.2,
+   1.35,
+   1.5,
+   1.6,
+   1.55,
+   1.4,
+   1.2,
+   1.0,
+   0.9,
+   0.8,
+   0.7,
+   0.6,
+   0.55,
+   0.5
+  ]
+ },
+ "reservoirs": [
+  {
+   "id": "PLANT",
+   "head": 30.0
+  },
+  {
+   "id": "HILLRES",
+   "head": 66.0
+  }
+ ],
+ "tanks": [
+  {
+   "id": "TK",
+   "elevation": 50.0,
+   "init_level": 5.0,
+   "min_level": 0.5,
+   "max_level": 9.5,
+   "diameter": 20.0
+  }
+ ],
+ "junctions": [
+  {
+   "id": "ps",
+   "elevation": 29.0,
+   "demand": 0.0
+  },
+  {
+   "id": "pd",
+   "elevation": 29.0,
+   "demand": 0.0
+  },
+  {
+   "id": "x",
+   "elevation": 25.0,
+   "demand": 14.0,
+   "pattern": "q"
+  },
+  {
+   "id": "y",
+   "elevation": 22.0,
+   "demand": 10.0,
+   "pattern": "q"
+  },
+  {
+   "id": "z",
+   "elevation": 20.0,
+   "demand": 8.0,
+   "pattern": "q"
+  }
+ ],
+ "pipes": [
+  {
+   "id": "suc",
+   "start": "PLANT",
+   "end": "ps",
+   "length": 40,
+   "diameter": 250,
+   "roughness": 0.1
+  },
+  {
+   "id": "dis",
+   "start": "pd",
+   "end": "x",
+   "length": 900,
+   "diameter": 200,
+   "roughness": 0.1,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "grav",
+   "start": "HILLRES",
+   "end": "y",
+   "length": 3000,
+   "diameter": 150,
+   "roughness": 0.2,
+   "minor_loss": 4.0,
+   "status": "closed"
+  },
+  {
+   "id": "xy",
+   "start": "x",
+   "end": "y",
+   "length": 700,
+   "diameter": 150,
+   "roughness": 0.1
+  },
+  {
+   "id": "yz",
+   "start": "y",
+   "end": "z",
+   "length": 500,
+   "diameter": 150,
+   "roughness": 0.1
+  },
+  {
+   "id": "xt",
+   "start": "x",
+   "end": "TK",
+   "length": 1200,
+   "diameter": 200,
+   "roughness": 0.1,
+   "minor_loss": 1.0
+  },
+  {
+   "id": "tz",
+   "start": "TK",
+   "end": "z",
+   "length": 1500,
+   "diameter": 150,
+   "roughness": 0.1
+  }
+ ],
+ "pumps": [
+  {
+   "id": "pp",
+   "start": "ps",
+   "end": "pd",
+   "shutoff_head": 55.0,
+   "coeff": 0.0035,
+   "exponent": 2.0
+  }
+ ],
+ "controls": [
+  {
+   "link": "grav",
+   "status": "open",
+   "at_time": 19800.0
+  },
+  {
+   "link": "pp",
+   "speed": 0.85,
+   "at_time": 30600.0
+  },
+  {
+   "link": "grav",
+   "status": "closed",
+   "at_time": 80100.0
+  },
+  {
+   "link": "pp",
+   "speed": 1.0,
+   "at_time": 80100.0
+  }
+ ]
+}

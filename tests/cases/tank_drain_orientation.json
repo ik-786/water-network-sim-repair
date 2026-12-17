@@ -1,0 +1,167 @@
+{
+ "units": "SI",
+ "duration": 86400,
+ "hydraulic_step": 3600,
+ "pattern_step": 7200,
+ "patterns": {
+  "d": [
+   0.55,
+   0.6,
+   1.2,
+   1.5,
+   1.15,
+   0.95,
+   1.0,
+   1.1,
+   1.45,
+   1.3,
+   0.8,
+   0.6
+  ]
+ },
+ "reservoirs": [
+  {
+   "id": "SRC",
+   "head": 25.0
+  }
+ ],
+ "tanks": [
+  {
+   "id": "ST",
+   "elevation": 52.0,
+   "init_level": 4.2,
+   "min_level": 1.0,
+   "max_level": 8.0,
+   "diameter": 15.0
+  }
+ ],
+ "junctions": [
+  {
+   "id": "ps",
+   "elevation": 24.0,
+   "demand": 0.0
+  },
+  {
+   "id": "pd",
+   "elevation": 24.0,
+   "demand": 0.0
+  },
+  {
+   "id": "a",
+   "elevation": 30.0,
+   "demand": 9.0,
+   "pattern": "d"
+  },
+  {
+   "id": "b",
+   "elevation": 26.0,
+   "demand": 12.0,
+   "pattern": "d"
+  },
+  {
+   "id": "c",
+   "elevation": 21.0,
+   "demand": 7.0,
+   "pattern": "d"
+  },
+  {
+   "id": "e",
+   "elevation": 18.0,
+   "demand": 5.0,
+   "pattern": "d"
+  }
+ ],
+ "pipes": [
+  {
+   "id": "in",
+   "start": "SRC",
+   "end": "ps",
+   "length": 30,
+   "diameter": 250,
+   "roughness": 0.1
+  },
+  {
+   "id": "fill",
+   "start": "pd",
+   "end": "ST",
+   "length": 1400,
+   "diameter": 200,
+   "roughness": 0.1,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "out1",
+   "start": "ST",
+   "end": "a",
+   "length": 800,
+   "diameter": 200,
+   "roughness": 0.1,
+   "minor_loss": 1.0
+  },
+  {
+   "id": "out2",
+   "start": "ST",
+   "end": "b",
+   "length": 1100,
+   "diameter": 150,
+   "roughness": 0.1,
+   "minor_loss": 1.0
+  },
+  {
+   "id": "ab",
+   "start": "a",
+   "end": "b",
+   "length": 500,
+   "diameter": 100,
+   "roughness": 0.1
+  },
+  {
+   "id": "bc",
+   "start": "b",
+   "end": "c",
+   "length": 600,
+   "diameter": 150,
+   "roughness": 0.1
+  },
+  {
+   "id": "ce",
+   "start": "c",
+   "end": "e",
+   "length": 450,
+   "diameter": 100,
+   "roughness": 0.1
+  },
+  {
+   "id": "ae",
+   "start": "a",
+   "end": "e",
+   "length": 1200,
+   "diameter": 100,
+   "roughness": 0.1
+  }
+ ],
+ "pumps": [
+  {
+   "id": "lift",
+   "start": "ps",
+   "end": "pd",
+   "shutoff_head": 62.0,
+   "coeff": 0.0045,
+   "exponent": 2.0
+  }
+ ],
+ "controls": [
+  {
+   "link": "lift",
+   "status": "closed",
+   "tank": "ST",
+   "above": 7.2
+  },
+  {
+   "link": "lift",
+   "status": "open",
+   "tank": "ST",
+   "below": 2.6
+  }
+ ]
+}

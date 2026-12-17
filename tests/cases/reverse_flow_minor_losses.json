@@ -1,0 +1,150 @@
+{
+ "units": "SI",
+ "reservoirs": [
+  {
+   "id": "HILL",
+   "head": 82.0
+  },
+  {
+   "id": "RIVER",
+   "head": 64.0
+  }
+ ],
+ "junctions": [
+  {
+   "id": "A",
+   "elevation": 30,
+   "demand": 12
+  },
+  {
+   "id": "B",
+   "elevation": 28,
+   "demand": 9
+  },
+  {
+   "id": "C",
+   "elevation": 25,
+   "demand": 15
+  },
+  {
+   "id": "D",
+   "elevation": 31,
+   "demand": 6
+  },
+  {
+   "id": "E",
+   "elevation": 27,
+   "demand": 11
+  },
+  {
+   "id": "F",
+   "elevation": 22,
+   "demand": 8
+  },
+  {
+   "id": "G",
+   "elevation": 35,
+   "demand": 0.0
+  }
+ ],
+ "pipes": [
+  {
+   "id": "p1",
+   "start": "HILL",
+   "end": "A",
+   "length": 900,
+   "diameter": 250,
+   "roughness": 0.1,
+   "minor_loss": 3.0
+  },
+  {
+   "id": "p2",
+   "start": "B",
+   "end": "A",
+   "length": 450,
+   "diameter": 150,
+   "roughness": 0.1,
+   "minor_loss": 8.0
+  },
+  {
+   "id": "p3",
+   "start": "B",
+   "end": "C",
+   "length": 380,
+   "diameter": 150,
+   "roughness": 0.1,
+   "minor_loss": 2.5
+  },
+  {
+   "id": "p4",
+   "start": "D",
+   "end": "A",
+   "length": 520,
+   "diameter": 125,
+   "roughness": 0.1,
+   "minor_loss": 6.0
+  },
+  {
+   "id": "p5",
+   "start": "E",
+   "end": "D",
+   "length": 610,
+   "diameter": 100,
+   "roughness": 0.1,
+   "minor_loss": 4.0
+  },
+  {
+   "id": "p6",
+   "start": "C",
+   "end": "E",
+   "length": 300,
+   "diameter": 100,
+   "roughness": 0.1
+  },
+  {
+   "id": "p7",
+   "start": "F",
+   "end": "C",
+   "length": 420,
+   "diameter": 150,
+   "roughness": 0.1,
+   "minor_loss": 10.0
+  },
+  {
+   "id": "p8",
+   "start": "RIVER",
+   "end": "F",
+   "length": 1100,
+   "diameter": 200,
+   "roughness": 0.2,
+   "minor_loss": 1.5
+  },
+  {
+   "id": "p9",
+   "start": "E",
+   "end": "F",
+   "length": 350,
+   "diameter": 100,
+   "roughness": 0.1,
+   "minor_loss": 3.0
+  },
+  {
+   "id": "p10",
+   "start": "G",
+   "end": "D",
+   "length": 200,
+   "diameter": 80,
+   "roughness": 0.05,
+   "check_valve": true
+  },
+  {
+   "id": "p11",
+   "start": "C",
+   "end": "G",
+   "length": 250,
+   "diameter": 80,
+   "roughness": 0.05,
+   "minor_loss": 5.0
+  }
+ ]
+}

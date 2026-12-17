@@ -1,0 +1,159 @@
+{
+ "units": "US",
+ "viscosity": 1.1e-05,
+ "reservoirs": [
+  {
+   "id": "CLEARWELL",
+   "head": 402.0
+  }
+ ],
+ "tanks": [
+  {
+   "id": "HILLTANK",
+   "elevation": 560.0,
+   "init_level": 22.0,
+   "min_level": 4.0,
+   "max_level": 32.0,
+   "diameter": 55.0
+  }
+ ],
+ "junctions": [
+  {
+   "id": "suct",
+   "elevation": 398.0,
+   "demand": 0.0
+  },
+  {
+   "id": "d1",
+   "elevation": 398.0,
+   "demand": 0.0
+  },
+  {
+   "id": "d2",
+   "elevation": 398.0,
+   "demand": 0.0
+  },
+  {
+   "id": "hdr",
+   "elevation": 398.0,
+   "demand": 0.0
+  },
+  {
+   "id": "h1",
+   "elevation": 470.0,
+   "demand": 260.0
+  },
+  {
+   "id": "h2",
+   "elevation": 495.0,
+   "demand": 340.0
+  },
+  {
+   "id": "h3",
+   "elevation": 520.0,
+   "demand": 180.0
+  },
+  {
+   "id": "h4",
+   "elevation": 505.0,
+   "demand": 150.0
+  }
+ ],
+ "pipes": [
+  {
+   "id": "suction",
+   "start": "CLEARWELL",
+   "end": "suct",
+   "length": 80,
+   "diameter": 20,
+   "roughness": 0.85
+  },
+  {
+   "id": "dd1",
+   "start": "d1",
+   "end": "hdr",
+   "length": 25,
+   "diameter": 12,
+   "roughness": 0.85,
+   "minor_loss": 2.5
+  },
+  {
+   "id": "dd2",
+   "start": "d2",
+   "end": "hdr",
+   "length": 25,
+   "diameter": 10,
+   "roughness": 0.85,
+   "minor_loss": 2.5
+  },
+  {
+   "id": "tr1",
+   "start": "hdr",
+   "end": "h1",
+   "length": 3200,
+   "diameter": 16,
+   "roughness": 0.85,
+   "minor_loss": 4.0
+  },
+  {
+   "id": "tr2",
+   "start": "h1",
+   "end": "h2",
+   "length": 2100,
+   "diameter": 12,
+   "roughness": 0.85
+  },
+  {
+   "id": "tr3",
+   "start": "h2",
+   "end": "HILLTANK",
+   "length": 1800,
+   "diameter": 12,
+   "roughness": 0.85,
+   "minor_loss": 2.0
+  },
+  {
+   "id": "lp1",
+   "start": "h2",
+   "end": "h3",
+   "length": 1500,
+   "diameter": 8,
+   "roughness": 0.85
+  },
+  {
+   "id": "lp2",
+   "start": "h3",
+   "end": "h4",
+   "length": 900,
+   "diameter": 8,
+   "roughness": 0.85
+  },
+  {
+   "id": "lp3",
+   "start": "h4",
+   "end": "h1",
+   "length": 1700,
+   "diameter": 8,
+   "roughness": 0.85
+  }
+ ],
+ "pumps": [
+  {
+   "id": "duty",
+   "start": "suct",
+   "end": "d1",
+   "shutoff_head": 240.0,
+   "coeff": 2.2e-05,
+   "exponent": 1.9
+  },
+  {
+   "id": "assist",
+   "start": "suct",
+   "end": "d2",
+   "shutoff_head": 235.0,
+   "coeff": 3e-05,
+   "exponent": 1.9,
+   "speed": 0.85
+  }
+ ]
+}
