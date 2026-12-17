@@ -1,0 +1,16 @@
+{
+ "units": "SI",
+ "reservoirs": [{"id": "SRC", "head": 120.0}],
+ "junctions": [
+  {"id": "A", "elevation": 60.0, "demand": 5.0},
+  {"id": "B", "elevation": 55.0},
+  {"id": "C", "elevation": 30.0, "demand": 8.0},
+  {"id": "D", "elevation": 28.0, "demand": 4.0}
+ ],
+ "pipes": [
+  {"id": "main", "start": "SRC", "end": "A", "length": 1200, "diameter": 200, "roughness": 0.1},
+  {"id": "ab", "start": "A", "end": "B", "length": 300, "diameter": 150, "roughness": 0.1},
+  {"id": "cd", "start": "C", "end": "D", "length": 400, "diameter": 100, "roughness": 0.1}
+ ],
+ "prvs": [{"id": "zone", "start": "B", "end": "C", "diameter": 150, "setting": 40.0, "minor_loss": 4.0}]
+}

@@ -1,0 +1,27 @@
+{
+ "units": "SI",
+ "duration": 43200, "hydraulic_step": 3600, "pattern_step": 3600,
+ "patterns": {"day": [0.6, 0.8, 1.2, 1.4, 1.1, 0.9]},
+ "reservoirs": [{"id": "R1", "head": 60.0}],
+ "tanks": [{"id": "T1", "elevation": 45.0, "init_level": 3.0, "min_level": 0.5, "max_level": 6.0, "diameter": 10.0}],
+ "junctions": [
+  {"id": "J1", "elevation": 20.0, "demand": 4.0, "pattern": "day"},
+  {"id": "J2", "elevation": 22.0, "demand": 6.0, "pattern": "day"},
+  {"id": "J3", "elevation": 18.0, "demand": 3.0, "pattern": "day"},
+  {"id": "J4", "elevation": 15.0, "demand": 2.0},
+  {"id": "J5", "elevation": 12.0, "demand": 1.5}
+ ],
+ "pipes": [
+  {"id": "P1", "start": "J1", "end": "J2", "length": 500, "diameter": 150, "roughness": 0.1, "minor_loss": 2.0},
+  {"id": "P2", "start": "J2", "end": "J3", "length": 400, "diameter": 100, "roughness": 0.1},
+  {"id": "P3", "start": "J1", "end": "J3", "length": 700, "diameter": 100, "roughness": 0.1},
+  {"id": "P4", "start": "J3", "end": "T1", "length": 300, "diameter": 150, "roughness": 0.1},
+  {"id": "P5", "start": "J4", "end": "J5", "length": 200, "diameter": 50, "roughness": 0.05, "check_valve": true},
+  {"id": "P6", "start": "J2", "end": "J4", "length": 300, "diameter": 80, "roughness": 0.1}
+ ],
+ "pumps": [{"id": "PU1", "start": "R1", "end": "J1", "shutoff_head": 40.0, "coeff": 0.05, "exponent": 1.9}],
+ "controls": [
+  {"link": "PU1", "status": "closed", "tank": "T1", "above": 5.0},
+  {"link": "PU1", "status": "open", "tank": "T1", "below": 2.0}
+ ]
+}
